@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Lachaume · Facturer et encaisser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#221F20;--ivory:#F7F4EE;--gold:#A8875A;--line:#E3DCCF;--grey:#6E6A66}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-weight:400}
+a{color:inherit}
+header{text-align:center;padding:42px 20px 26px;border-bottom:1px solid var(--gold)}
+header img{width:230px;max-width:62vw}
+header p{font-size:12.5px;color:var(--grey);margin-top:12px;letter-spacing:.02em}
+.hero{background:var(--ivory);padding:58px 20px 50px;text-align:center}
+.kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,5.6vw,56px);line-height:1.08;margin:12px 0 16px}
+.hero p.lead{max-width:640px;margin:0 auto;color:#4a4644;font-size:16px}
+main{max-width:1080px;margin:0 auto;padding:0 22px 60px}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px;margin:56px 0 6px}
+.sub{color:var(--grey);font-size:14.5px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-30px}
+.kpi{background:#fff;border-top:3px solid var(--gold);box-shadow:0 8px 30px rgba(34,31,32,.07);padding:22px 22px 20px}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:38px;line-height:1}
+.kpi span{display:block;font-weight:600;font-size:14px;margin-top:10px}
+.kpi small{display:block;color:var(--grey);font-size:13px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.card .thumb{background:var(--ivory);padding:18px 18px 0;display:flex;justify-content:center;align-items:flex-end;height:230px;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .thumb img{width:82%;box-shadow:0 4px 18px rgba(34,31,32,.12);display:block}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;line-height:1.15}
+.card p{font-size:14px;color:#4a4644;flex:1}
+.amount{font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.02em}
+.links{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-size:13px;font-weight:500;padding:8px 14px;border:1px solid var(--ink)}
+.btn.dark{background:var(--ink);color:var(--ivory)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--ink);color:var(--ivory);text-align:left;font-weight:500;font-size:12.5px;letter-spacing:.03em;padding:10px 12px}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.rate{font-weight:600;white-space:nowrap}
+.warn{color:#8a5a12;font-weight:500;white-space:nowrap}
+.src{font-size:12.5px;color:var(--grey);margin-top:10px}
+.src a{color:var(--gold)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl div{background:var(--ivory);padding:20px;border-left:3px solid var(--gold)}
+.tl b{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:500;display:block}
+.tl em{font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.tl p{font-size:14px;margin-top:6px}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.status span{font-size:12.5px;font-weight:600;padding:5px 10px}
+.relances{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rel{border:1px solid var(--line);padding:22px}
+.rel em{font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:600}
+.rel h3{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:500;margin:4px 0 8px}
+.rel p{font-size:14px;color:#4a4644}
+.note{background:var(--ivory);padding:18px 20px;font-size:14px;margin-top:18px}
+footer{border-top:1px solid var(--gold);text-align:center;padding:26px 20px 34px;font-size:12.5px;color:var(--grey)}
+.scroll{overflow-x:auto}
+@media (max-width:760px){
+ .kpis,.tl,.relances{grid-template-columns:1fr}
+ .kpis{margin-top:-24px}
+ h2{font-size:28px;margin-top:44px}
+ table{font-size:13px}
+ th,td{padding:8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <img src="assets/lachaume_logo_noir.png" alt="Maison Lachaume, maître fleuriste depuis 1845">
+ <p>103 rue du Faubourg Saint-Honoré · 75008 Paris · contact@lachaume.com · +33 (0)1 42 60 59 74</p>
+</header>
+
+<section class="hero">
+ <div class="kicker">Comptabilité · décembre 2026</div>
+ <h1>Facturer et encaisser,<br>dans les règles</h1>
+ <p class="lead">Les modèles de devis et de factures de la Maison, les taux de TVA d'un fleuriste avec leurs textes, le suivi des encaissements et des relances, et ce que change la facture électronique.</p>
+</section>
+
+<main>
+ <div class="kpis">
+  <div class="kpi"><b>10 % · 20 %</b><span>Les deux taux de TVA</span><small>Fleurs non transformées · créations transformées et décoration</small></div>
+  <div class="kpi"><b>1/9/2027</b><span>Factures électroniques</span><small>Date limite d'émission pour les PME ; réception obligatoire depuis le 1/9/2026</small></div>
+  <div class="kpi"><b>J+7 · 15 · 30</b><span>Trois relances</span><small>Aimable, ferme, dernière : calculées par le tableau de suivi</small></div>
+ </div>
+
+ <h2>Devis et factures</h2>
+ <p class="sub">Toutes les mentions légales en vigueur depuis le 1er septembre 2026. Les champs en doré (raison sociale, SIREN, n° de TVA, IBAN) sont à compléter une fois pour toutes. Prix du catalogue de la Maison.</p>
+ <div class="grid">
+  <div class="card"><div class="thumb"><img src="apercus/devis.png" alt="Devis de mariage"></div><div class="body">
+   <h3>Devis · mariage</h3><div class="amount">1 800,00 € TTC · acompte 30 % : 540,00 €</div>
+   <p>Bouquet de la mariée, bouquets des témoins, tables et pièce maîtresse ; TVA ventilée 10 % / 20 %, installation à chiffrer, bon pour accord.</p>
+   <div class="links"><a class="btn dark" href="pdf/Lachaume_Devis_Mariage_D-2026-0001.pdf">PDF</a><a class="btn" href="documents/Lachaume_Devis_Mariage_D-2026-0001.docx">Modifiable</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="apercus/acompte.png" alt="Facture d'acompte"></div><div class="body">
+   <h3>Facture d'acompte · mariage</h3><div class="amount">540,00 € TTC</div>
+   <p>Émise à la signature : la TVA de l'acompte est due à l'encaissement, ventilée par taux.</p>
+   <div class="links"><a class="btn dark" href="pdf/Lachaume_Facture_Acompte-mariage_F-2026-0002.pdf">PDF</a><a class="btn" href="documents/Lachaume_Facture_Acompte-mariage_F-2026-0002.docx">Modifiable</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="apercus/solde.png" alt="Facture de solde"></div><div class="body">
+   <h3>Facture de solde · mariage</h3><div class="amount">1 260,00 € TTC</div>
+   <p>Reprend la commande entière, déduit l'acompte versé et ne porte la TVA que sur le reste.</p>
+   <div class="links"><a class="btn dark" href="pdf/Lachaume_Facture_Solde-mariage_F-2026-0008.pdf">PDF</a><a class="btn" href="documents/Lachaume_Facture_Solde-mariage_F-2026-0008.docx">Modifiable</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="apercus/abonnement.png" alt="Facture d'abonnement"></div><div class="body">
+   <h3>Facture d'abonnement · entreprise</h3><div class="amount">455,31 € HT · 510,00 € TTC</div>
+   <p>Abonnement floral mensuel : SIREN du client, paiement à 30 jours, pénalités de retard et indemnité de 40 €.</p>
+   <div class="links"><a class="btn dark" href="pdf/Lachaume_Facture_Abonnement-entreprise_F-2026-0004.pdf">PDF</a><a class="btn" href="documents/Lachaume_Facture_Abonnement-entreprise_F-2026-0004.docx">Modifiable</a></div></div></div>
+  <div class="card"><div class="thumb"><img src="apercus/boutique.png" alt="Facture de vente en boutique"></div><div class="body">
+   <h3>Facture · vente en boutique</h3><div class="amount">375,00 € TTC · acquittée</div>
+   <p>Établie à la demande du client : un bouquet de roses fraîches à 10 %, un cœur de roses éternelles à 20 %.</p>
+   <div class="links"><a class="btn dark" href="pdf/Lachaume_Facture_Vente-boutique_F-2026-0009.pdf">PDF</a><a class="btn" href="documents/Lachaume_Facture_Vente-boutique_F-2026-0009.docx">Modifiable</a></div></div></div>
+ </div>
+
+ <h2>Les taux de TVA d'un fleuriste</h2>
+ <p class="sub">Le produit horticole vendu tel quel est à 10 % ; dès qu'il est transformé ou devient une décoration, tout le prix passe à 20 %.</p>
+ <div class="scroll"><table>
+  <tr><th>Ce que vous vendez</th><th>Taux</th><th>Texte</th></tr>
+  <tr><td>Fleurs coupées fraîches ou séchées, feuillages, à l'unité, en botte ou en bouquet (ruban, papier, cellophane sans incidence)</td><td class="rate">10 %</td><td>BOI-TVA-LIQ-30-10-35 § 80 et 90</td></tr>
+  <tr><td>Bouquet dans un contenant qui sert seulement au transport ou à la conservation</td><td class="rate">10 %</td><td>§ 90</td></tr>
+  <tr><td>Bouquet avec un objet qui n'est plus accessoire (vase de valeur, objet décoratif)</td><td class="rate">20 %</td><td>§ 90</td></tr>
+  <tr><td>Compositions : parures, guirlandes, décoration d'objets ou de lieux de cérémonie</td><td class="rate">20 %</td><td>§ 100</td></tr>
+  <tr><td>Créations en forme de cœur, croix, couronne, dessus de cercueil</td><td class="rate">20 %</td><td>§ 100</td></tr>
+  <tr><td>Fleurs colorées, teintées, stabilisées, lyophilisées ou givrées</td><td class="rate">20 %</td><td>§ 100</td></tr>
+  <tr><td>Blé doré à la main (Lingot d'Or, Harmonie de Blé Doré)</td><td class="rate">20 %</td><td><span class="warn">⚠ à vérifier</span> · traité comme une coloration</td></tr>
+  <tr><td>Installation et décoration sur le lieu de réception</td><td class="rate">20 %</td><td>Taux normal · <span class="warn">⚠ à vérifier</span></td></tr>
+  <tr><td>Livraison facturée par la Maison : elle suit le taux de la création livrée</td><td class="rate">10 ou 20 %</td><td>BOI-TVA-BASE-10-20-10 § 140 et 170 · répartition sur un envoi mixte <span class="warn">⚠ à vérifier</span></td></tr>
+ </table></div>
+ <p class="src">Sources : <a href="https://bofip.impots.gouv.fr/bofip/13623-PGP.html/identifiant=BOI-TVA-LIQ-30-10-35-20220629">BOFiP BOI-TVA-LIQ-30-10-35</a> · <a href="https://bofip.impots.gouv.fr/bofip/705-PGP.html/identifiant=BOI-TVA-BASE-10-20-10-20220629">BOFiP BOI-TVA-BASE-10-20-10</a> · acomptes : <a href="https://bofip.impots.gouv.fr/bofip/534-PGP.html/identifiant=BOI-TVA-BASE-20-10-20221221">BOFiP BOI-TVA-BASE-20-10</a> (TVA due à l'encaissement de l'acompte).</p>
+
+ <h2>La facture électronique</h2>
+ <p class="sub">Quatre mentions nouvelles sur chaque facture depuis le 1er septembre 2026 : SIREN du client professionnel, catégorie de l'opération (biens ou services), option pour la TVA sur les débits, adresse de livraison si elle diffère.</p>
+ <div class="tl">
+  <div><em>Depuis le 1/9/2026</em><b>Recevoir</b><p>Toutes les entreprises reçoivent les factures de leurs fournisseurs au format électronique, par une plateforme agréée.</p></div>
+  <div><em>Depuis le 1/9/2026</em><b>Grandes entreprises, ETI</b><p>Émission électronique de toutes leurs factures et transmission des données des ventes aux particuliers et à l'étranger.</p></div>
+  <div><em>Au plus tard le 1/9/2027</em><b>PME, micro-entreprises</b><p>Même obligation d'émission et de transmission. Catégorie exacte de la Maison <span class="warn">⚠ à vérifier</span>.</p></div>
+ </div>
+ <div class="note"><b>Pour la Maison :</b> factures aux entreprises (abonnements, cadeaux) par plateforme agréée au plus tard le 1/9/2027, le PDF par e-mail ne suffira plus ; ventes boutique, mariages et envois à l'étranger : transmission des données de vente (« e-reporting ») selon le même calendrier.</div>
+ <p class="src">Sources : <a href="https://www.impots.gouv.fr/professionnel/je-passe-la-facturation-electronique">impots.gouv.fr, facturation électronique</a> (FAQ du 01/09/2026, questions 3.4, 5.1, 7.1, 8.1) · mentions : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31808">service-public, F31808</a> · pénalités 12,40 % au second semestre 2026 et indemnité de 40 € : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23211">service-public, F23211</a>.</p>
+ <div class="links"><a class="btn dark" href="pdf/Lachaume_Note_TVA-et-facture-electronique.pdf">Note complète · PDF</a><a class="btn" href="documents/Lachaume_Note_TVA-et-facture-electronique.docx">Modifiable</a></div>
+
+ <h2>Suivi des encaissements</h2>
+ <p class="sub">Un classeur à formules : reste dû, jours de retard, statut, relance à envoyer et date de la prochaine. Les huit lignes présentes sont marquées « Simulation », à remplacer par les vraies factures.</p>
+ <div class="status">
+  <span style="background:#D9EAD3;color:#274E13">Payée</span><span style="background:#E3ECF4;color:#1F3A56">Payée en partie</span><span style="background:#F3F1EC;color:#6E6A66">À venir</span><span style="background:#FFF2CC;color:#7F6000">Échue</span><span style="background:#FCE5B6;color:#7F4F00">Retard J+7</span><span style="background:#F9CB9C;color:#783F04">Retard J+15</span><span style="background:#E6B8AF;color:#85200C">Retard J+30</span>
+ </div>
+ <div class="scroll"><table>
+  <tr><th>Au 30/12/2026, sur les lignes de simulation</th><th>Montant</th></tr>
+  <tr><td>Facturé TTC</td><td class="rate">5 935,00 €</td></tr>
+  <tr><td>Encaissé</td><td class="rate">1 725,00 €</td></tr>
+  <tr><td>Reste à encaisser, dont 3 310,00 € en retard</td><td class="rate">4 210,00 €</td></tr>
+  <tr><td>Factures à relancer (J+7, J+15, J+30)</td><td class="rate">3</td></tr>
+ </table></div>
+ <div class="links" style="margin-top:16px"><a class="btn dark" href="tableur/Lachaume_Suivi-des-encaissements.xlsx">Classeur · à ouvrir dans Google Sheets</a></div>
+
+ <h2>Trois modèles de relance</h2>
+ <p class="sub">Au ton de la Maison : courtois d'abord, ferme ensuite, toujours une porte ouverte.</p>
+ <div class="relances">
+  <div class="rel"><em>J+7</em><h3>La relance aimable</h3><p>« Il s'agit sans doute d'un simple oubli : vous la trouverez ci-jointe, avec nos coordonnées bancaires. »</p></div>
+  <div class="rel"><em>J+15</em><h3>La relance ferme</h3><p>« Si une difficulté vous en empêche, dites-le-nous simplement : nous trouverons ensemble la meilleure solution. »</p></div>
+  <div class="rel"><em>J+30</em><h3>La dernière relance</h3><p>« À défaut, nous serons contraints de vous adresser une mise en demeure. Un appel suffit pour convenir d'une solution. »</p></div>
+ </div>
+ <div class="links" style="margin-top:16px"><a class="btn dark" href="pdf/Lachaume_Modeles-de-relance.pdf">Les trois modèles · PDF</a><a class="btn" href="documents/Lachaume_Modeles-de-relance.docx">Modifiable</a></div>
+</main>
+
+<footer>Maison Lachaume · maître fleuriste depuis 1845 · 103 rue du Faubourg Saint-Honoré, 75008 Paris</footer>
+</body>
+</html>
